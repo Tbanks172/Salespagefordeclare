@@ -207,6 +207,58 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
 .pw-foot{background:linear-gradient(180deg,rgba(4,5,12,0),rgba(4,5,12,.92) 35%)}
 .pw-cta{background:linear-gradient(180deg,#fff,#E9E6DF);box-shadow:0 0 0 1px rgba(255,255,255,.4),0 12px 40px -10px rgba(232,180,90,.6)}
 .offer{background:rgba(18,18,24,.75)!important;border:1px solid rgba(255,255,255,.14)!important;-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);box-shadow:0 0 60px -10px rgba(232,180,90,.35)}
+
+/* welcome */
+.step.welcome{position:relative;margin:-28px -22px calc(-22px - env(safe-area-inset-bottom,0px));padding:20px 22px calc(28px + env(safe-area-inset-bottom,0px));min-height:100dvh;overflow:hidden;
+  background:radial-gradient(120% 50% at 50% 115%,rgba(108,92,255,.35),transparent 60%)}
+.stars{position:absolute;inset:0;pointer-events:none;opacity:.8;background-image:
+  radial-gradient(1.5px 1.5px at 12% 20%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 30% 45%,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 78% 14%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 62% 36%,#fff 50%,transparent 51%),
+  radial-gradient(2px 2px at 88% 52%,#9C8BFF 50%,transparent 51%),radial-gradient(1px 1px at 20% 70%,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 50% 62%,#FFE3A3 50%,transparent 51%),radial-gradient(1px 1px at 70% 80%,#fff 50%,transparent 51%),
+  radial-gradient(2px 2px at 40% 86%,#9C8BFF 50%,transparent 51%),radial-gradient(1px 1px at 8% 92%,#fff 50%,transparent 51%);animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.5}to{opacity:.95}}
+.wordmark{position:relative;text-align:center;font-weight:800;letter-spacing:.32em;font-size:20px;margin-top:18px;background:linear-gradient(180deg,#FFE9B8,#E8B45A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wl-body{position:relative;margin-top:auto;margin-bottom:auto;padding-top:40px}
+.wl-body h1{font-size:40px}
+.wl-meta{margin-top:20px;font-size:14px;color:var(--mute);display:flex;gap:8px;align-items:center}
+.wl-meta span{color:var(--gold)}
+.wl-foot{position:relative;display:flex;justify-content:flex-end}
+.startnow{display:inline-flex;align-items:center;gap:10px;padding:14px 16px 14px 24px;border:0;border-radius:999px;background:#fff;color:#000;font-weight:700;font-size:18px;box-shadow:0 10px 30px -8px rgba(156,139,255,.6)}
+.startnow i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;font-size:18px;line-height:1}
+@media (prefers-reduced-motion:reduce){.stars{animation:none}}
+
+/* analyzer */
+.step.center{justify-content:center;align-items:stretch}
+.ring{width:170px;height:170px;margin:0 auto;display:block;filter:drop-shadow(0 0 22px rgba(232,180,90,.45))}
+.ringpct{text-align:center;font-size:34px;font-weight:800;margin-top:-108px;margin-bottom:78px;font-variant-numeric:tabular-nums}
+
+/* graph */
+.statrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.glass-stat{padding:16px;border-radius:18px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.glass-stat b{display:block;font-size:30px;font-weight:800;color:var(--gold)}
+.glass-stat span{font-size:14px;color:var(--mute);line-height:1.35;display:block;margin-top:2px}
+.chart{margin-top:12px}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.lg-gold{background:var(--gold)}
+.lg-dash{background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 4px,transparent 4px 7px)}
+
+/* card */
+.dcard{position:relative;margin:26px auto;width:min(270px,78vw);aspect-ratio:.68;border-radius:26px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
+  background:radial-gradient(70% 55% at 20% 90%,#F2A93B,transparent 70%),radial-gradient(70% 60% at 90% 70%,#D94A6A,transparent 70%),radial-gradient(80% 60% at 60% 10%,#5B4BFF,transparent 70%),#1A1640;
+  border:1px solid rgba(255,255,255,.25);box-shadow:0 30px 60px -20px rgba(91,75,255,.6),inset 0 1px 0 rgba(255,255,255,.35);animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+@media (prefers-reduced-motion:reduce){.dcard{animation:none}}
+.dcard::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.18) 45%,transparent 60%);pointer-events:none}
+.dc-top{display:flex;justify-content:space-between;align-items:center}
+.dc-logo{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);display:grid;place-items:center;font-weight:800}
+.dc-badge{font-size:11px;font-weight:700;letter-spacing:.06em;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.dc-mid small,.dc-bot small{display:block;font-size:10px;letter-spacing:.14em;color:rgba(255,255,255,.75);font-weight:700}
+.dc-mid b{font-size:60px;font-weight:800;line-height:1}
+.dc-mid div{font-size:18px;font-weight:600}
+.dc-bot{text-align:right;font-weight:700}
 </style>
 </head>
 <body>
@@ -220,11 +272,15 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
   <div class="steps">
 
     <!-- 1 -->
-    <section class="step" data-step="1">
-      <p class="kicker">Declare</p>
-      <h1>The words you speak are shaping your life.</h1>
-      <p class="lead">Answer a few honest questions. We’ll show you what your words are doing, and how to change them.</p>
-      <div class="foot"><button class="btn next" type="button">Start</button></div>
+    <section class="step welcome" data-step="1">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="wordmark">DECLARE</div>
+      <div class="wl-body">
+        <h1>Welcome!</h1>
+        <p class="lead">Let’s find out what your words are building in your life.</p>
+        <p class="wl-meta"><span>✦</span> Built on scripture <span>✦</span> 2 minutes</p>
+      </div>
+      <div class="wl-foot"><button class="startnow next" type="button">Start Now <i>›</i></button></div>
     </section>
 
     <!-- 2 -->
@@ -344,8 +400,55 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
       </div>
     </section>
 
-    <!-- 9 -->
-    <section class="step" data-step="10">
+    <!-- 10 analyzer -->
+    <section class="step center" data-step="10">
+      <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="8"/>
+        <circle id="ringArc" cx="60" cy="60" r="52" fill="none" stroke="#E8B45A" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/>
+      </svg>
+      <div class="ringpct" id="ringPct">0%</div>
+      <h2 style="text-align:center">Analyzing your answers</h2>
+      <p class="lead" id="ringMsg" style="text-align:center">Reading your answers…</p>
+    </section>
+
+    <!-- 11 graph -->
+    <section class="step" data-step="11">
+      <p class="kicker">Analysis complete</p>
+      <h2>Here’s where your words <span class="gold">are now.</span></h2>
+      <div class="statrow">
+        <div class="glass-stat"><b id="gNow">0/7</b><span>days you spoke the Word last week</span></div>
+        <div class="glass-stat"><b>7/7</b><span>your daily goal with Declare</span></div>
+      </div>
+      <div class="chart glass-stat">
+        <svg viewBox="0 0 320 180" id="gSvg" role="img" aria-label="Your plan: from your current days per week to 7 days a week over 12 weeks">
+          <g stroke="rgba(255,255,255,.08)"><line x1="30" y1="20" x2="310" y2="20"/><line x1="30" y1="70" x2="310" y2="70"/><line x1="30" y1="120" x2="310" y2="120"/><line x1="30" y1="150" x2="310" y2="150"/></g>
+          <g fill="rgba(255,255,255,.5)" font-size="10" font-family="Inter,sans-serif"><text x="4" y="24">7</text><text x="4" y="154">0</text><text x="30" y="172">Now</text><text x="150" y="172">Week 6</text><text x="276" y="172">Week 12</text></g>
+          <path id="gFlat" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="5 5"/>
+          <path id="gArea" fill="url(#ga)" opacity=".35"/>
+          <path id="gLine" fill="none" stroke="#E8B45A" stroke-width="3" stroke-linecap="round"/>
+          <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8B45A"/><stop offset="1" stop-color="#E8B45A" stop-opacity="0"/></linearGradient></defs>
+        </svg>
+        <div class="legend"><span><i class="lg-gold"></i>With a daily plan</span><span><i class="lg-dash"></i>If nothing changes</span></div>
+      </div>
+      <p class="tiny">Days per week speaking God’s Word, based on your answer. The gold line is the plan, not a promise.</p>
+      <div class="foot"><button class="btn next" type="button">Continue</button></div>
+    </section>
+
+    <!-- 12 card -->
+    <section class="step center" data-step="12">
+      <h2 style="text-align:center">Let’s go!</h2>
+      <p class="lead" style="text-align:center">Here’s your Declare card.</p>
+      <div class="dcard">
+        <div class="dc-top"><span class="dc-logo">D</span><span class="dc-badge">✦ DAY 1</span></div>
+        <div class="dc-mid"><small>ACTIVE STREAK</small><div><b>0</b> days</div></div>
+        <div class="dc-bot"><small>STARTED</small><span id="dcDate"></span></div>
+      </div>
+      <p class="lead" style="text-align:center;font-size:16px">Now, let’s show you what your words can do.</p>
+      <div class="foot"><button class="btn next" type="button">Next →</button></div>
+    </section>
+
+    <!-- 13 -->
+    <section class="step" data-step="13">
       <p class="kicker">What we heard</p>
       <h2>You’re not lazy. You’ve been fighting <span class="gold">without words.</span></h2>
       <div class="chips" id="mirrorChips"></div>
@@ -354,7 +457,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
     </section>
 
     <!-- 10–23 swipe deck -->
-    <section class="step deckstep" data-step="11">
+    <section class="step deckstep" data-step="14">
       <div class="deck" id="deck">
 
         <article class="panel light">
@@ -637,7 +740,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
   var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
   var deck = $('deck');
   var panels = deck.querySelectorAll('.panel');
-  var DECK_START = 11, DECK_N = panels.length;
+  var DECK_START = 14, DECK_N = panels.length;
   var PAYWALL = DECK_START + DECK_N;                     /* 24 */
   var TOTAL = PAYWALL;
   var cur = 1;
@@ -657,9 +760,12 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
     });
     $('pw').classList.toggle('on', n === PAYWALL);
     $('pwFoot').classList.toggle('on', n === PAYWALL);
-    $('app').classList.toggle('hide-top', n === PAYWALL || n === 99);
-    $('back').classList.toggle('show', n > 1 && n < PAYWALL);
-    if (n === 10) renderMirror();
+    $('app').classList.toggle('hide-top', n === PAYWALL || n === 99 || n === 1);
+    $('back').classList.toggle('show', n > 1 && n < PAYWALL && n !== 10 && n !== 11);
+    if (n === 13) renderMirror();
+    if (n === 10) runAnalyzer();
+    if (n === 11) renderGraph();
+    if (n === 12) $('dcDate').textContent = new Date().toLocaleDateString('en-US',{month:'2-digit',day:'2-digit',year:'numeric'});
     if (n === DECK_START) { personalizeDeck(); valley(); }
     if (n === PAYWALL) renderPaywall();
     if (deckOn) {
@@ -720,6 +826,35 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
     var l = areaList();
     if (!l.length) return;
     $('valleyLine').textContent = 'Maybe it’s your ' + l.slice(0,3).join(', ').toLowerCase() + '. What looks dry and finished. God is asking you the same question, and handing you the same answer: speak to it.';
+  }
+  var anaTimer = null;
+  function runAnalyzer(){
+    var arc = $('ringArc'), C = 326.7, p = 0;
+    var msgs = ['Reading your answers…','Mapping the areas you named…','Spotting where the enemy is riding…','Building your plan…'];
+    var fast = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    clearInterval(anaTimer);
+    anaTimer = setInterval(function(){
+      p = Math.min(100, p + (fast ? 10 : 2));
+      arc.setAttribute('stroke-dashoffset', (C * (1 - p / 100)).toFixed(1));
+      $('ringPct').textContent = p + '%';
+      $('ringMsg').textContent = msgs[Math.min(msgs.length - 1, Math.floor(p / 26))];
+      if (p >= 100) { clearInterval(anaTimer); setTimeout(function(){ if (cur === 10) show(11); }, 450); }
+    }, 60);
+  }
+  function renderGraph(){
+    var map = { '0': 0, '1-2': 1.5, '3-5': 4, '7': 7 };
+    var d = map[A.days] != null ? map[A.days] : 1.5;
+    $('gNow').textContent = (A.days === '1-2' ? '1–2' : A.days === '3-5' ? '3–5' : (A.days || '1–2')) + '/7';
+    var y = function(v){ return 150 - v / 7 * 130; };
+    var x0 = 30, x6 = 170, x12 = 310;
+    var line = 'M' + x0 + ' ' + y(d) + ' C' + (x0 + 70) + ' ' + y(d) + ' ' + (x6 - 60) + ' ' + y(7) + ' ' + x6 + ' ' + y(7) + ' L' + x12 + ' ' + y(7);
+    $('gLine').setAttribute('d', line);
+    $('gArea').setAttribute('d', line + ' L' + x12 + ' 150 L' + x0 + ' 150 Z');
+    $('gFlat').setAttribute('d', 'M' + x0 + ' ' + y(d) + ' L' + x12 + ' ' + y(d));
+    var L = $('gLine'), len = L.getTotalLength ? L.getTotalLength() : 400;
+    L.style.transition = 'none'; L.style.strokeDasharray = len; L.style.strokeDashoffset = len;
+    L.getBoundingClientRect();
+    L.style.transition = 'stroke-dashoffset 1.4s ease'; L.style.strokeDashoffset = 0;
   }
   function renderPaywall(){
     var d = new Date(); d.setDate(d.getDate() + 90);
