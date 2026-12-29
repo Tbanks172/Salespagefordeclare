@@ -910,7 +910,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
   });
 
   /* one-time bonus: opens on No thanks or the X, shown once per browser */
-  var KEY = 'declare_bonus_v4_seen';
+  var KEY = 'declare_bonus_v5_seen';
   if (/[?&]reset\b/.test(location.search)) { try { localStorage.removeItem(KEY); } catch(e){} }
   function seen(){ try { return localStorage.getItem(KEY) === '1'; } catch(e){ return false; } }
   function hideNoThanks(){ $('noThanks').style.display = 'none'; }
