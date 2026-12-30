@@ -259,6 +259,11 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
 .dc-mid b{font-size:60px;font-weight:800;line-height:1}
 .dc-mid div{font-size:18px;font-weight:600}
 .dc-bot{text-align:right;font-weight:700}
+.vision-in{color:#fff;resize:none;min-height:110px;line-height:1.5;font-family:inherit}
+.vision-card{margin-top:16px;padding:20px;border-radius:18px;background:linear-gradient(160deg,rgba(232,180,90,.16),rgba(255,255,255,.04));border:1px solid rgba(232,180,90,.45);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.vision-card small{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.vision-card p{margin-top:8px;font-size:19px;font-style:italic;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.pw-vision{margin:22px auto 0;max-width:380px;text-align:left}
 </style>
 </head>
 <body>
@@ -400,8 +405,30 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
       </div>
     </section>
 
-    <!-- 10 analyzer -->
-    <section class="step center" data-step="10">
+    <!-- 10 vision -->
+    <section class="step" data-step="10">
+      <p class="kicker">Your 2027</p>
+      <h2>What do you want <span class="gold">settled</span> in 2027?</h2>
+      <p class="lead">Pick all that apply.</p>
+      <div class="opts" data-multi="settle">
+        <button class="opt" type="button" data-v="My finances"><span class="dot"></span>My finances</button>
+        <button class="opt" type="button" data-v="My marriage or relationship"><span class="dot"></span>My marriage or relationship</button>
+        <button class="opt" type="button" data-v="My home and children"><span class="dot"></span>My home and children</button>
+        <button class="opt" type="button" data-v="My career or business"><span class="dot"></span>My career or business</button>
+        <button class="opt" type="button" data-v="My health"><span class="dot"></span>My health</button>
+      </div>
+      <div class="verse" style="margin-top:26px"><q>Write the vision, and make it plain upon tables, that he may run that readeth it.</q><cite>Habakkuk 2:2 (KJV)</cite></div>
+      <p class="lead" style="font-size:17px">Write it out in your own words. Seeing it written helps you know exactly what you’re believing God for, and what to declare over this year.</p>
+      <textarea class="other vision-in" id="visionIn" maxlength="280" rows="4" placeholder="In 2027, I am believing God for…"></textarea>
+      <div class="vision-card" id="visionCard" hidden>
+        <small>My 2027 vision</small>
+        <p id="visionText"></p>
+      </div>
+      <div class="foot"><button class="btn next" type="button">Continue</button></div>
+    </section>
+
+    <!-- 11 analyzer -->
+    <section class="step center" data-step="11">
       <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
         <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="8"/>
         <circle id="ringArc" cx="60" cy="60" r="52" fill="none" stroke="#E8B45A" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/>
@@ -412,7 +439,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
     </section>
 
     <!-- 11 graph -->
-    <section class="step" data-step="11">
+    <section class="step" data-step="12">
       <p class="kicker">Analysis complete</p>
       <h2>Here’s where your words <span class="gold">are now.</span></h2>
       <div class="statrow">
@@ -435,7 +462,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
     </section>
 
     <!-- 12 card -->
-    <section class="step center" data-step="12">
+    <section class="step center" data-step="13">
       <h2 style="text-align:center">Let’s go!</h2>
       <p class="lead" style="text-align:center">Here’s your Declare card.</p>
       <div class="dcard">
@@ -448,7 +475,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
     </section>
 
     <!-- 13 -->
-    <section class="step" data-step="13">
+    <section class="step" data-step="14">
       <p class="kicker">What we heard</p>
       <h2>You’re not lazy. You’ve been fighting <span class="gold">without words.</span></h2>
       <div class="chips" id="mirrorChips"></div>
@@ -457,7 +484,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
     </section>
 
     <!-- 10–23 swipe deck -->
-    <section class="step deckstep" data-step="14">
+    <section class="step deckstep" data-step="15">
       <div class="deck" id="deck">
 
         <article class="panel light">
@@ -644,6 +671,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
       </svg>
       <h1 id="pwTitle">Speak life for 90 days</h1>
       <p class="lead" id="pwLead">Daily declarations for the areas you named, morning and night, with a praying community behind you.</p>
+      <div class="vision-card pw-vision" id="pwVision" hidden><small>Your 2027 vision</small><p id="pwVisionText"></p></div>
       <div class="datebox"><span>Finish your first 90 days by</span><br><b id="pwDate"></b></div>
     </div>
 
@@ -740,11 +768,11 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
   var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
   var deck = $('deck');
   var panels = deck.querySelectorAll('.panel');
-  var DECK_START = 14, DECK_N = panels.length;
+  var DECK_START = 15, DECK_N = panels.length;
   var PAYWALL = DECK_START + DECK_N;                     /* 24 */
   var TOTAL = PAYWALL;
   var cur = 1;
-  var A = { areas: [], other: '', drift: [], signs: [], self: '', home: '', days: '', who: '', year: '' };
+  var A = { areas: [], other: '', drift: [], signs: [], settle: [], vision: '', self: '', home: '', days: '', who: '', year: '' };
 
   function setProgress(n){
     $('bar').style.width = Math.min(100, Math.round(((n - 1) / (TOTAL - 1)) * 100)) + '%';
@@ -761,11 +789,11 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
     $('pw').classList.toggle('on', n === PAYWALL);
     $('pwFoot').classList.toggle('on', n === PAYWALL);
     $('app').classList.toggle('hide-top', n === PAYWALL || n === 99 || n === 1);
-    $('back').classList.toggle('show', n > 1 && n < PAYWALL && n !== 10 && n !== 11);
-    if (n === 13) renderMirror();
-    if (n === 10) runAnalyzer();
-    if (n === 11) renderGraph();
-    if (n === 12) $('dcDate').textContent = new Date().toLocaleDateString('en-US',{month:'2-digit',day:'2-digit',year:'numeric'});
+    $('back').classList.toggle('show', n > 1 && n < PAYWALL && n !== 11 && n !== 12);
+    if (n === 14) renderMirror();
+    if (n === 11) runAnalyzer();
+    if (n === 12) renderGraph();
+    if (n === 13) $('dcDate').textContent = new Date().toLocaleDateString('en-US',{month:'2-digit',day:'2-digit',year:'numeric'});
     if (n === DECK_START) { personalizeDeck(); valley(); }
     if (n === PAYWALL) renderPaywall();
     if (deckOn) {
@@ -807,6 +835,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
     if (A.days === '0' || A.days === '1-2') t += 'Last week, God’s Word barely made it out loud';
     if ((A.days === '0' || A.days === '1-2') && A.signs.length) t += ', and you felt it: ' + A.signs.map(function(x){return x.toLowerCase();}).join(', ') + '. ';
     else if (A.days === '0' || A.days === '1-2') t += '. ';
+    if (A.settle.length) t += 'In 2027 you want ' + A.settle.map(function(x){ return x.replace(/^My /,'your ').toLowerCase(); }).join(', ') + ' settled. ';
     t += 'That changes when your mouth gets new words.';
     $('mirrorText').textContent = t;
   }
@@ -838,7 +867,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
       arc.setAttribute('stroke-dashoffset', (C * (1 - p / 100)).toFixed(1));
       $('ringPct').textContent = p + '%';
       $('ringMsg').textContent = msgs[Math.min(msgs.length - 1, Math.floor(p / 26))];
-      if (p >= 100) { clearInterval(anaTimer); setTimeout(function(){ if (cur === 10) show(11); }, 450); }
+      if (p >= 100) { clearInterval(anaTimer); setTimeout(function(){ if (cur === 11) show(12); }, 450); }
     }, 60);
   }
   function renderGraph(){
@@ -857,6 +886,9 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
     L.style.transition = 'stroke-dashoffset 1.4s ease'; L.style.strokeDashoffset = 0;
   }
   function renderPaywall(){
+    var v = A.vision.trim();
+    $('pwVision').hidden = !v;
+    if (v) $('pwVisionText').textContent = v;
     var d = new Date(); d.setDate(d.getDate() + 90);
     $('pwDate').textContent = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     var l = areaList();
@@ -875,6 +907,11 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
         A[key] = Array.prototype.map.call(g.querySelectorAll('.opt.sel'), function(x){ return x.dataset.v; });
       });
     });
+  });
+  $('visionIn').addEventListener('input', function(e){
+    A.vision = e.target.value.slice(0, 280);
+    $('visionText').textContent = A.vision.trim();
+    $('visionCard').hidden = !A.vision.trim();
   });
   $('otherArea').addEventListener('input', function(e){ A.other = e.target.value.slice(0, 60); });
 
