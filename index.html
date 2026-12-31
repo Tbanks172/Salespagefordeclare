@@ -678,8 +678,8 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
     <div class="plans">
       <button class="plan sel" type="button" data-plan="3m">
         <span class="save">SAVE 33%</span>
-        <span class="l"><b>3 Months</b><span>Best value</span></span>
-        <span class="r"><b><s>$44.97</s>$29.99</b><span>$10.00 / month</span></span>
+        <span class="l"><b>3 Months</b><span id="p3sub">Best value</span></span>
+        <span class="r"><b id="p3price"><s>$44.97</s>$29.99</b><span id="p3per">$10.00 / month</span></span>
       </button>
       <button class="plan" type="button" data-plan="m">
         <span class="l"><b>Monthly</b><span>Billed every month</span></span>
@@ -735,7 +735,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
 <div class="pw-foot" id="pwFoot">
   <div class="wrap">
     <a class="pw-cta" id="pwCta" href="https://whop.com/checkout/plan_TdiWeVd6blI4S">→ Continue with 3 months</a>
-    <p class="pw-small">Cancel anytime · 7-day money-back guarantee</p>
+    <p class="pw-small" id="pwSmall">Cancel anytime · 7-day money-back guarantee</p>
     <button class="nothanks" id="noThanks" type="button">No thanks</button>
   </div>
 </div>
@@ -932,17 +932,37 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
   $('back').addEventListener('click', back);
   $('toPaywall').addEventListener('click', function(){ show(PAYWALL); });
 
+  /* A/B test: A = no free trial, B = 3-day free trial on the 3-month plan.
+     Split 50/50, remembered per browser. Force a version with ?v=A or ?v=B. */
+  var AB_KEY = 'declare_ab_trial';
+  var forced = (location.search.match(/[?&]v=(A|B)\b/i) || [])[1];
+  var VARIANT = forced ? forced.toUpperCase() : null;
+  if (!VARIANT) { try { VARIANT = localStorage.getItem(AB_KEY); } catch(e){} }
+  if (VARIANT !== 'A' && VARIANT !== 'B') VARIANT = Math.random() < 0.5 ? 'A' : 'B';
+  try { localStorage.setItem(AB_KEY, VARIANT); } catch(e){}
+  document.documentElement.setAttribute('data-variant', VARIANT);
+
   /* plans */
   var LINKS = {
     '3m': { href: 'https://whop.com/checkout/plan_TdiWeVd6blI4S', label: '→ Continue with 3 months' },
     'm':  { href: 'https://whop.com/checkout/plan_zhIuyhNOhWNC3', label: '→ Continue with monthly' }
   };
+  if (VARIANT === 'B') {
+    LINKS['3m'] = { href: 'https://whop.com/checkout/plan_LrFsy3KcXMnk0', label: '→ Start my 3-day free trial' };
+    $('p3sub').textContent = '3-day free trial';
+    $('p3price').innerHTML = 'Free';
+    $('p3per').textContent = 'then $29.99 / 3 months';
+    $('pwCta').href = LINKS['3m'].href;
+    $('pwCta').textContent = LINKS['3m'].label;
+    $('pwSmall').textContent = 'Free for 3 days, then $29.99 every 3 months · Cancel anytime';
+  }
   document.querySelectorAll('.plan').forEach(function(p){
     p.addEventListener('click', function(){
       document.querySelectorAll('.plan').forEach(function(x){ x.classList.remove('sel'); });
       p.classList.add('sel');
       var L = LINKS[p.dataset.plan];
       $('pwCta').href = L.href; $('pwCta').textContent = L.label;
+      if (VARIANT === 'B') $('pwSmall').textContent = p.dataset.plan === '3m' ? 'Free for 3 days, then $29.99 every 3 months · Cancel anytime' : 'Cancel anytime · 7-day money-back guarantee';
     });
   });
 
