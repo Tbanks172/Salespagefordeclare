@@ -685,9 +685,9 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
           <div class="feature"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg></i><div><b>Audio declarations</b><span>Speak along in the car, the shower or on a walk.</span></div></div>
           <div class="feature"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 2 6 5.5"/></svg></i><div><b>A praying community</b><span>Believers who pray with you and for you.</span></div></div>
           <div class="feature"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg></i><div><b>Share your testimony</b><span>Post your wins and encourage others.</span></div></div></div>
+          <div class="foot"><button class="btn" id="toPaywall" type="button">Continue</button></div>
           
         </article>
-        <article class="panel light"><p class="kicker">It’s your turn</p><h2>Time to invest in <span class="gold">yourself.</span></h2><p class="body">You show up for everyone. Your family, your work, your friends, your church. You do the little things nobody sees. But who shows up for you? This is your personal walk with God. Nobody can do it for you, and nobody can take it from you. If you don’t invest in yourself, no one else will.</p><div class="verse"><q>Thou shalt love thy neighbour as thyself.</q><cite>Mark 12:31 (KJV)</cite></div><div class="foot"><button class="btn" id="toPaywall" type="button">I’m ready to show up for me</button></div></article>
 
       </div>
     </section>
@@ -708,7 +708,51 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
   </div>
 </div>
 
-<!-- PAYWALL (step 24) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&display=swap">
+<style>
+#inv{position:fixed;inset:0;z-index:300;font-family:var(--f);display:none}
+#inv.open{display:block}
+.iv{position:absolute;inset:0;display:none;overflow-x:hidden;overflow-y:auto;flex-direction:column;justify-content:center;padding:90px 28px calc(36px + env(safe-area-inset-bottom,0px))}
+.iv.on{display:flex}
+.iv .wrap{max-width:420px;width:100%;margin:0 auto;position:relative;z-index:2;display:flex;flex-direction:column;min-height:100%}
+.iv .intro{margin-top:auto;margin-bottom:auto}
+.iv .ln{opacity:0;transform:translateY(12px)}
+.iv.play .ln{animation:ivUp .7s ease forwards}
+.iv .cta{opacity:0;margin-top:26px;display:block;width:100%;padding:18px;border:0;border-radius:16px;font-weight:800;font-size:18px;text-align:center}
+.iv.play .cta{animation:ivUp .7s ease forwards}
+@keyframes ivUp{to{opacity:1;transform:none}}
+@keyframes ivFade{to{opacity:1}}
+@keyframes ivOut{to{opacity:0;transform:translateY(-14px);height:0;margin:0}}
+@media (prefers-reduced-motion:reduce){.iv *{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+
+/* Spotlight */
+.v5{background:#000;color:#fff}
+.v5 .spot{position:absolute;left:50%;top:38%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:radial-gradient(circle,rgba(255,226,160,.55) 0%,rgba(232,180,90,.18) 35%,transparent 70%);transition:transform 2.4s cubic-bezier(.2,.8,.2,1)}
+.v5.play .spot{transform:scale(120)}
+.v5 .h{font-family:"Fraunces",Georgia,serif;text-align:center;font-size:46px;line-height:1.02;opacity:0;filter:blur(14px);transform:scale(1.15)}
+.v5.play .h{animation:focusIn 1.4s cubic-bezier(.2,.8,.2,1) .6s forwards}
+@keyframes focusIn{to{opacity:1;filter:blur(0);transform:none}}
+.v5 .h em{font-style:italic;color:#E8B45A}
+.v5 .note{margin-top:24px;text-align:center;display:grid;gap:10px;font-size:18px;line-height:1.5;color:rgba(255,255,255,.82)}
+.v5 .verse2{font-family:"Fraunces",serif;font-style:italic;color:#E8B45A;font-size:16px}
+.v5 .cta{position:relative;overflow:hidden;background:#E8B45A;color:#111}
+.v5 .cta::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-50%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:shine 2.6s ease-in-out infinite 6s}
+@keyframes shine{to{left:130%}}
+</style>
+<div id="inv" role="dialog" aria-modal="true" aria-label="Invest in yourself">
+  <!-- 5 Spotlight -->
+  <section class="iv v5" data-v="5"><div class="spot"></div><div class="wrap"><div class="intro">
+    <div class="h">It’s time to invest in <em>yourself.</em></div>
+    <div class="note">
+      <p class="ln" style="animation-delay:2.4s">You show up for everyone. You do the little things nobody sees.</p>
+      <p class="ln" style="animation-delay:3.2s">But who shows up for you?</p>
+      <p class="ln" style="animation-delay:4s">This is your personal walk with God. If you don’t invest in yourself, no one else will.</p>
+      <p class="ln verse2" style="animation-delay:4.8s">“Thou shalt love thy neighbour as thyself.” Mark 12:31</p>
+    </div>
+    <button class="cta ivgo" type="button" style="animation-delay:5.6s">I’m ready to show up for me</button>
+  </div></div></section>
+</div>
+<!-- PAYWALL -->
 <div class="pw" id="pw" role="dialog" aria-modal="true" aria-label="Choose your plan">
   <div class="pw-orbs" aria-hidden="true"><span class="o1"></span><span class="o2"></span><span class="o3"></span></div>
   <div class="pw-grid" aria-hidden="true"></div>
@@ -1037,7 +1081,13 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
 
   document.querySelectorAll('.next').forEach(function(b){ b.addEventListener('click', next); });
   $('back').addEventListener('click', back);
-  $('toPaywall').addEventListener('click', function(){ show(PAYWALL); });
+  var inv = $('inv'), invSec = inv.querySelector('.iv');
+  function openInvest(){
+    inv.classList.add('open'); invSec.classList.remove('play'); invSec.classList.add('on');
+    void invSec.offsetWidth; invSec.classList.add('play');
+  }
+  $('toPaywall').addEventListener('click', openInvest);
+  inv.querySelector('.ivgo').addEventListener('click', function(){ inv.classList.remove('open'); show(PAYWALL); });
 
   /* A/B test: A = no free trial, B = 3-day free trial on the 3-month plan.
      Split 50/50, remembered per browser. Force a version with ?v=A or ?v=B. */
