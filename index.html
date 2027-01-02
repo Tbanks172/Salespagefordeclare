@@ -264,6 +264,39 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
 .vision-card small{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .vision-card p{margin-top:8px;font-size:19px;font-style:italic;line-height:1.5;white-space:pre-wrap;word-break:break-word}
 .pw-vision{margin:22px auto 0;max-width:380px;text-align:left}
+
+/* deck fit */
+.deck{overscroll-behavior:contain}
+.panel{padding:8px 22px 28px}
+.panel:last-child{justify-content:flex-start}
+.panel:last-child .foot{position:sticky;bottom:0;padding-top:16px;padding-bottom:6px;background:linear-gradient(180deg,transparent,var(--bg) 40%)}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.feat-grid .feature{flex-direction:column;gap:8px;margin:0;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.feat-grid .feature b{font-size:15px;line-height:1.25}
+.feat-grid .feature span{display:block;font-size:13px;line-height:1.35;margin-top:2px}
+.feat-grid .feature i{flex:0 0 34px;width:34px;height:34px;border-radius:10px}
+@media (max-height:760px){.panel h2{font-size:28px}.panel .body{font-size:18px;margin-top:12px}.verse{margin-top:16px;padding:14px 16px}.verse q{font-size:16px}.stat{margin-top:10px;padding:14px}}
+/* report */
+.score-wrap{position:relative;width:190px;height:190px;margin:22px auto 6px}
+.score-wrap svg{width:100%;height:100%;filter:drop-shadow(0 0 24px rgba(242,184,102,.35))}
+.score-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-num b{font-size:52px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.score-num span{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-top:6px}
+.score-name{text-align:center;font-size:14px;color:var(--mute)}
+.dims{margin-top:18px;display:grid;gap:14px}
+.dim .top2{display:flex;justify-content:space-between;font-size:15px;font-weight:600}
+.dim .top2 em{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}
+.dim .trk{height:8px;border-radius:8px;background:rgba(255,255,255,.10);margin-top:7px;overflow:hidden}
+.dim .fil{height:100%;width:0;border-radius:8px;background:var(--gold);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.dim.low .fil{background:#E0775A}
+.insight-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ins small{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.ins.warn small{color:#F08A6A}
+.ins b{font-size:18px!important;margin-top:6px}
+.ins span{font-size:13px!important}
+.miles{list-style:none;margin-top:14px;display:grid;gap:10px}
+.miles li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:15px}
+.miles li b{flex:0 0 64px;color:var(--gold);font-size:13px;letter-spacing:.04em;padding-top:2px}
 </style>
 </head>
 <body>
@@ -428,7 +461,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
     </section>
 
     <!-- 11 analyzer -->
-    <section class="step center" data-step="11">
+    <section class="step center" data-id="analyzer" data-step="0">
       <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
         <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="8"/>
         <circle id="ringArc" cx="60" cy="60" r="52" fill="none" stroke="#E8B45A" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/>
@@ -438,10 +471,30 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
       <p class="lead" id="ringMsg" style="text-align:center">Reading your answers…</p>
     </section>
 
+<section class="step" data-id="report" data-step="0">
+      <p class="kicker">Your report</p>
+      <h2>Your Word <span class="gold">report</span></h2>
+      <div class="score-wrap">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="9"/>
+          <circle id="scoreArc" cx="60" cy="60" r="52" fill="none" stroke="var(--gold)" stroke-width="9" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)"/>
+        </svg>
+        <div class="score-num"><b id="scoreNum">0</b><span id="scoreLabel"></span></div>
+      </div>
+      <p class="score-name">Word strength score, out of 100</p>
+      <div class="dims glass-stat" id="dims"></div>
+      <div class="insight-row">
+        <div class="glass-stat ins"><small>Your strength</small><b id="strName"></b><span id="strText"></span></div>
+        <div class="glass-stat ins warn"><small>Biggest opportunity</small><b id="oppName"></b><span id="oppText"></span></div>
+      </div>
+      <p class="tiny">Based on your answers. A starting point, not a diagnosis.</p>
+      <div class="foot"><button class="btn next" type="button">See my 12-week plan</button></div>
+    </section>
+
     <!-- 11 graph -->
-    <section class="step" data-step="12">
-      <p class="kicker">Analysis complete</p>
-      <h2>Here’s where your words <span class="gold">are now.</span></h2>
+    <section class="step" data-id="graph" data-step="0">
+      <p class="kicker">Your 12-week plan</p>
+      <h2>From here to <span class="gold">every day.</span></h2>
       <div class="statrow">
         <div class="glass-stat"><b id="gNow">0/7</b><span>days you spoke the Word last week</span></div>
         <div class="glass-stat"><b>7/7</b><span>your daily goal with Declare</span></div>
@@ -458,11 +511,12 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
         <div class="legend"><span><i class="lg-gold"></i>With a daily plan</span><span><i class="lg-dash"></i>If nothing changes</span></div>
       </div>
       <p class="tiny">Days per week speaking God’s Word, based on your answer. The gold line is the plan, not a promise.</p>
+      <ol class="miles"><li><b>Week 1</b><span>A morning and night rhythm that sticks</span></li><li><b>Week 4</b><span>Declarations for your areas become second nature</span></li><li><b>Week 8</b><span>Speaking life over your home and family</span></li><li><b>Week 12</b><span>90 days of declaring your 2027 vision</span></li></ol>
       <div class="foot"><button class="btn next" type="button">Continue</button></div>
     </section>
 
     <!-- 12 card -->
-    <section class="step center" data-step="13">
+    <section class="step center" data-id="card" data-step="0">
       <h2 style="text-align:center">Let’s go!</h2>
       <p class="lead" style="text-align:center">Here’s your Declare card.</p>
       <div class="dcard">
@@ -475,7 +529,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
     </section>
 
     <!-- 13 -->
-    <section class="step" data-step="14">
+    <section class="step" data-id="mirror" data-step="0">
       <p class="kicker">What we heard</p>
       <h2>You’re not lazy. You’ve been fighting <span class="gold">without words.</span></h2>
       <div class="chips" id="mirrorChips"></div>
@@ -484,7 +538,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
     </section>
 
     <!-- 10–23 swipe deck -->
-    <section class="step deckstep" data-step="15">
+    <section class="step deckstep" data-id="deck" data-step="0">
       <div class="deck" id="deck">
 
         <article class="panel light">
@@ -626,11 +680,11 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
         <article class="panel">
           <p class="kicker">You won’t do this alone</p>
           <h2>Here’s how we <span class="gold">walk with you.</span></h2>
-          <div class="feature"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M5 3 2 6M19 3l3 3"/></svg></i><div><b>Daily reminders</b><span>Morning and night, at the times you choose.</span></div></div>
+          <div class="feat-grid"><div class="feature"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M5 3 2 6M19 3l3 3"/></svg></i><div><b>Daily reminders</b><span>Morning and night, at the times you choose.</span></div></div>
           <div class="feature"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-3 7-7 0-4-3-6-4-9-1 3-3 4-4 4 0-3-1-5-3-7 0 4-3 7-3 12 0 4 3 7 7 7z"/></svg></i><div><b>Streaks</b><span>Watch your days add up, one declaration at a time.</span></div></div>
           <div class="feature"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg></i><div><b>Audio declarations</b><span>Speak along in the car, the shower or on a walk.</span></div></div>
           <div class="feature"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 2 6 5.5"/></svg></i><div><b>A praying community</b><span>Believers who pray with you and for you.</span></div></div>
-          <div class="feature"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg></i><div><b>Share your testimony</b><span>Post your wins and encourage others.</span></div></div>
+          <div class="feature"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg></i><div><b>Share your testimony</b><span>Post your wins and encourage others.</span></div></div></div>
           <div class="foot"><button class="btn" id="toPaywall" type="button">See my plan</button></div>
         </article>
 
@@ -638,7 +692,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
     </section>
 
     <!-- done (after checkout via #done) -->
-    <section class="step" data-step="99">
+    <section class="step" data-step="99" data-fixed>
       <p class="kicker">You’re in</p>
       <h2>Welcome to Declare. Now get the app.</h2>
       <p class="lead">Your declarations are waiting inside Whop.</p>
@@ -768,7 +822,10 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
   var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
   var deck = $('deck');
   var panels = deck.querySelectorAll('.panel');
-  var DECK_START = 15, DECK_N = panels.length;
+  var order = steps.filter(function(s){ return !s.hasAttribute('data-fixed'); });
+  order.forEach(function(s, i){ s.dataset.step = i + 1; });
+  function STEP(id){ var el = document.querySelector('[data-id="' + id + '"]'); return el ? +el.dataset.step : -1; }
+  var DECK_START = STEP('deck'), DECK_N = panels.length;
   var PAYWALL = DECK_START + DECK_N;                     /* 24 */
   var TOTAL = PAYWALL;
   var cur = 1;
@@ -789,11 +846,13 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
     $('pw').classList.toggle('on', n === PAYWALL);
     $('pwFoot').classList.toggle('on', n === PAYWALL);
     $('app').classList.toggle('hide-top', n === PAYWALL || n === 99 || n === 1);
-    $('back').classList.toggle('show', n > 1 && n < PAYWALL && n !== 11 && n !== 12);
-    if (n === 14) renderMirror();
-    if (n === 11) runAnalyzer();
-    if (n === 12) renderGraph();
-    if (n === 13) $('dcDate').textContent = new Date().toLocaleDateString('en-US',{month:'2-digit',day:'2-digit',year:'numeric'});
+    var AN = STEP('analyzer');
+    $('back').classList.toggle('show', n > 1 && n < PAYWALL && n !== AN && n !== AN + 1);
+    if (n === STEP('mirror')) renderMirror();
+    if (n === AN) runAnalyzer();
+    if (n === STEP('report')) renderReport();
+    if (n === STEP('graph')) renderGraph();
+    if (n === STEP('card')) $('dcDate').textContent = new Date().toLocaleDateString('en-US',{month:'2-digit',day:'2-digit',year:'numeric'});
     if (n === DECK_START) { personalizeDeck(); valley(); }
     if (n === PAYWALL) renderPaywall();
     if (deckOn) {
@@ -856,6 +915,53 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
     if (!l.length) return;
     $('valleyLine').textContent = 'Maybe it’s your ' + l.slice(0,3).join(', ').toLowerCase() + '. What looks dry and finished. God is asking you the same question, and handing you the same answer: speak to it.';
   }
+
+  function clamp(v){ return Math.max(8, Math.min(96, Math.round(v))); }
+  function renderReport(){
+    var D = scoreDims();
+    D.forEach(function(d){ d.s = clamp(d.s); });
+    var total = Math.round(D.reduce(function(a, d){ return a + d.s; }, 0) / D.length);
+    var lbl = total < 40 ? 'Needs attention' : total < 70 ? 'Building' : 'Strong';
+    $('scoreLabel').textContent = lbl;
+    var arc = $('scoreArc'); arc.style.strokeDashoffset = 326.7;
+    arc.getBoundingClientRect(); arc.style.strokeDashoffset = (326.7 * (1 - total / 100)).toFixed(1);
+    var k = 0, t0 = null;
+    function tick(ts){ if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / 1200); $('scoreNum').textContent = Math.round(total * p); if (p < 1) requestAnimationFrame(tick); }
+    requestAnimationFrame(tick);
+    var box = $('dims'); box.innerHTML = '';
+    D.forEach(function(d){
+      var row = document.createElement('div'); row.className = 'dim' + (d.s < 45 ? ' low' : '');
+      var top = document.createElement('div'); top.className = 'top2';
+      var n = document.createElement('span'); n.textContent = d.n;
+      var v = document.createElement('em'); v.textContent = d.s;
+      top.appendChild(n); top.appendChild(v);
+      var trk = document.createElement('div'); trk.className = 'trk';
+      var fil = document.createElement('div'); fil.className = 'fil'; trk.appendChild(fil);
+      row.appendChild(top); row.appendChild(trk); box.appendChild(row);
+      setTimeout(function(){ fil.style.width = d.s + '%'; }, 60);
+    });
+    var sorted = D.slice().sort(function(a, b){ return b.s - a.s; });
+    var hi = sorted[0], lo = sorted[sorted.length - 1];
+    $('strName').textContent = hi.n; $('strText').textContent = hi.good;
+    $('oppName').textContent = lo.n; $('oppText').textContent = lo.bad;
+  }
+
+  function scoreDims(){
+    var dm = { '0': 12, '1-2': 35, '3-5': 65, '7': 90 };
+    var self = { 'I’m not enough': 28, 'I’m behind': 34, 'Nothing works for me': 24, 'I’m fine': 42 };
+    var home = { shouting: 30, cursing: 24, silence: 36, faith: 82 };
+    var dr = { 'Low days': 10, 'Comparison': 10, 'Losing faith': 25, 'Stop praying': 25, 'Old default': 20 };
+    var anchor = 92 - A.drift.reduce(function(a, x){ return a + (dr[x] || 10); }, 0);
+    return [
+      { n: 'Consistency', s: dm[A.days] != null ? dm[A.days] : 35, good: 'You already speak the Word most days.', bad: 'The Word rarely makes it out loud. A daily rhythm fixes that first.' },
+      { n: 'Self-talk', s: self[A.self] != null ? self[A.self] : 55, good: 'Your words over yourself are mostly healthy.', bad: 'The line on repeat about yourself is working against you.' },
+      { n: 'Home language', s: home[A.home] != null ? home[A.home] : 50, good: 'You grew up hearing prayer and encouragement.', bad: 'The words you grew up with still echo. They can change with you.' },
+      { n: 'Covering', s: 94 - 11 * A.signs.length, good: 'You’re walking steady and covered.', bad: 'Fog, pressure and sleepless nights are signs of open ground.' },
+      { n: 'Faith anchor', s: anchor, good: 'When life gets heavy, you stay anchored.', bad: 'When it gets heavy, you drift from God. Daily declarations keep you anchored.' },
+      { n: 'Vision', s: 35 + 10 * A.settle.length + (A.vision.trim() ? 20 : 0), good: 'You know what you’re believing God for in 2027.', bad: 'Writing the vision is the first step to declaring it.' }
+    ];
+  }
+
   var anaTimer = null;
   function runAnalyzer(){
     var arc = $('ringArc'), C = 326.7, p = 0;
@@ -867,7 +973,7 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
       arc.setAttribute('stroke-dashoffset', (C * (1 - p / 100)).toFixed(1));
       $('ringPct').textContent = p + '%';
       $('ringMsg').textContent = msgs[Math.min(msgs.length - 1, Math.floor(p / 26))];
-      if (p >= 100) { clearInterval(anaTimer); setTimeout(function(){ if (cur === 11) show(12); }, 450); }
+      if (p >= 100) { clearInterval(anaTimer); setTimeout(function(){ if (cur === STEP('analyzer')) show(cur + 1); }, 450); }
     }, 60);
   }
   function renderGraph(){
